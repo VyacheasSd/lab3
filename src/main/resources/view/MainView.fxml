@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane fx:id="mainPane" xmlns="http://javafx.com/javafx/17.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.university.controller.MainController">
+    <top>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" left="10" bottom="10"/></padding>
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Text text="Управление университетом" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="10">
+                    <Label fx:id="facultyCountLabel" text="Факультетов: 0"/>
+                    <Label fx:id="departmentCountLabel" text="Кафедр: 0"/>
+                </HBox>
+            </HBox>
+            <Separator/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5">
+            <VBox spacing="10">
+                <padding><Insets top="10" right="10" left="10" bottom="10"/></padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Text text="Факультеты" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Добавить" onAction="#handleAddFaculty"/>
+                    <Button text="Редактировать" onAction="#handleEditFaculty"/>
+                    <Button text="Удалить" onAction="#handleDeleteFaculty"/>
+                </HBox>
+
+                <TableView fx:id="facultyTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="facultyNameColumn" text="Название" minWidth="200"/>
+                        <TableColumn fx:id="facultyShortNameColumn" text="Сокращение" minWidth="100"/>
+                        <TableColumn fx:id="facultyDeanColumn" text="Декан" minWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="10">
+                <padding><Insets top="10" right="10" left="10" bottom="10"/></padding>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Text text="Кафедры" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Добавить" onAction="#handleAddDepartment"/>
+                    <Button text="Редактировать" onAction="#handleEditDepartment"/>
+                    <Button text="Удалить" onAction="#handleDeleteDepartment"/>
+                </HBox>
+
+                <TableView fx:id="departmentTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="departmentNameColumn" text="Название" minWidth="200"/>
+                        <TableColumn fx:id="departmentShortNameColumn" text="Сокращение" minWidth="100"/>
+                        <TableColumn fx:id="departmentHeadColumn" text="Заведующий" minWidth="200"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </SplitPane>
+    </center>
+</BorderPane>
